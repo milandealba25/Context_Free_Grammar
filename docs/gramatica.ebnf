@@ -1,0 +1,75 @@
+Gramatica EBNF de Mini-Triton
+=============================
+
+Convenciones
+------------
+- Las palabras entre comillas son lexemas exactos.
+- ID representa un identificador: letra o "_" seguido de letras, digitos o "_".
+- NUMBER representa un entero o decimal sin signo.
+- EOF representa fin de archivo.
+- La gramatica esta escrita sin recursion izquierda para facilitar recursive descent.
+
+Tokens asumidos
+---------------
+AT        = "@"
+DOT       = "."
+DEF       = "def"
+ID        = /[A-Za-z_][A-Za-z0-9_]*/
+NUMBER    = /[0-9]+(\.[0-9]+)?/
+LPAREN    = "("
+RPAREN    = ")"
+LBRACE    = "{"
+RBRACE    = "}"
+COMMA     = ","
+COLON     = ":"
+SEMICOLON = ";"
+ASSIGN    = "="
+PLUS      = "+"
+MINUS     = "-"
+STAR      = "*"
+SLASH     = "/"
+EOF       = fin de entrada
+
+Gramatica
+---------
+Program       ::= Kernel EOF ;
+
+Kernel        ::= Decorator "def" ID "(" ParamListOpt ")" ":" Block ;
+Decorator     ::= "@" "triton" "." "jit" ;
+Block         ::= "{" StmtList "}" ;
+
+ParamListOpt  ::= ParamList | empty ;
+ParamList     ::= Param ( "," Param )* ;
+Param         ::= ID ParamAnnotationOpt ;
+ParamAnnotationOpt
+               ::= ":" "tl" "." "constexpr" | empty ;
+
+StmtList      ::= Stmt* ;
+Stmt          ::= AssignStmt | ExprStmt ;
+AssignStmt    ::= ID "=" Expr ";" ;
+ExprStmt      ::= Expr ";" ;
+
+Expr          ::= AddExpr ;
+AddExpr       ::= MulExpr ( ( "+" | "-" ) MulExpr )* ;
+MulExpr       ::= Factor ( ( "*" | "/" ) Factor )* ;
+Factor        ::= NUMBER
+                | NameOrCall
+                | "(" Expr ")" ;
+
+NameOrCall    ::= QualifiedName CallSuffixOpt ;
+CallSuffixOpt ::= "(" ArgListOpt ")" | empty ;
+QualifiedName ::= ID ( "." ID )* ;
+
+ArgListOpt    ::= ArgList | empty ;
+ArgList       ::= Expr ( "," Expr )* ;
+
+Precedencia y asociatividad
+---------------------------
+1. Parentesis y atomos: (Expr), nombres, numeros y llamadas.
+2. Multiplicacion/division: izquierda a derecha.
+3. Suma/resta: izquierda a derecha.
+
+La asignacion se distingue de una sentencia de expresion con un lookahead:
+si el token actual es ID y el siguiente es ASSIGN, se parsea AssignStmt; de
+lo contrario se parsea ExprStmt.
+
