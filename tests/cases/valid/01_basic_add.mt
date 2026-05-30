@@ -1,0 +1,5 @@
+@triton.jit
+def add(x, y): {
+  z = x + y;
+}
+

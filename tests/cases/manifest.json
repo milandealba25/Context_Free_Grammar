@@ -1,0 +1,67 @@
+{
+  "valid": {
+    "01_basic_add.mt": "Asignacion simple y suma de nombres.",
+    "02_kernel_ops.mt": "Ejemplo tipo Triton con llamadas tl.*, precedencia y sentencia de expresion.",
+    "03_parentheses.mt": "Parentesis fuerzan precedencia antes de multiplicacion.",
+    "04_precedence.mt": "La multiplicacion se agrupa antes que la suma.",
+    "05_expr_call.mt": "Una llamada puede aparecer como sentencia de expresion.",
+    "06_nested_call.mt": "Argumentos posicionales y expresiones parentizadas.",
+    "07_constexpr_param.mt": "Parametro con anotacion tl.constexpr.",
+    "08_empty_body.mt": "Bloque vacio permitido por StmtList ::= Stmt*.",
+    "09_zero_arg_call.mt": "Llamada sin argumentos.",
+    "10_decimal_number.mt": "Numeros decimales y division.",
+    "11_dotted_user_call.mt": "Nombres calificados por punto fuera de tl.*.",
+    "12_left_associative.mt": "Resta y division asociadas de izquierda a derecha."
+  },
+  "invalid": {
+    "01_missing_decorator.mt": {
+      "reason": "Falta el decorador obligatorio @triton.jit.",
+      "contains": "Esperaba AT"
+    },
+    "02_missing_block.mt": {
+      "reason": "El cuerpo debe estar delimitado por llaves.",
+      "contains": "Esperaba LBRACE"
+    },
+    "03_missing_semicolon.mt": {
+      "reason": "Las sentencias terminan en punto y coma.",
+      "contains": "Esperaba SEMICOLON"
+    },
+    "04_incomplete_expr.mt": {
+      "reason": "La expresion queda incompleta despues de '+'.",
+      "contains": "Esperaba una expresion"
+    },
+    "05_keyword_arg.mt": {
+      "reason": "Los argumentos nombrados estan fuera de alcance.",
+      "contains": "Esperaba RPAREN pero llego ASSIGN"
+    },
+    "06_control_flow.mt": {
+      "reason": "if no pertenece al subconjunto Mini-Triton.",
+      "contains": "Esperaba SEMICOLON pero llego LBRACE"
+    },
+    "07_multiple_kernels.mt": {
+      "reason": "Un programa contiene exactamente un kernel.",
+      "contains": "Esperaba EOF pero llego AT"
+    },
+    "08_bad_annotation.mt": {
+      "reason": "La unica anotacion soportada es tl.constexpr.",
+      "contains": "Esperaba 'tl' pero llego 'int'"
+    },
+    "09_missing_rbrace.mt": {
+      "reason": "El bloque no cierra con '}'.",
+      "contains": "Esperaba RBRACE"
+    },
+    "10_trailing_comma_arg.mt": {
+      "reason": "No se permiten comas finales en argumentos.",
+      "contains": "Esperaba una expresion"
+    },
+    "11_dotted_assignment.mt": {
+      "reason": "El destino de asignacion debe ser un ID simple.",
+      "contains": "Esperaba SEMICOLON pero llego ASSIGN"
+    },
+    "12_named_arg_first.mt": {
+      "reason": "No se permiten argumentos nombrados.",
+      "contains": "Esperaba RPAREN pero llego ASSIGN"
+    }
+  }
+}
+
