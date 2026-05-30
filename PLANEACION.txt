@@ -1,0 +1,165 @@
+PLANEACION TOTAL - MINI-TRITON GRAMMAR PARSER
+==============================================
+
+Objetivo
+--------
+Construir una entrega completa y verificable para la tarea Mini-Triton:
+documento PDF, codigo fuente, README y casos de prueba. La implementacion
+usara Python 3 y un parser recursive descent derivado de una gramatica EBNF.
+
+Estrategia de commits
+---------------------
+Cada seccion se implementa y valida antes de crear su commit. Los mensajes
+seran cortos, humanos y profesionales.
+
+
+SECCION 0 - Planeacion del proyecto
+----------------------------------
+Alcance:
+- Registrar el plan completo antes de implementar.
+- Separar el trabajo en entregables pequenos y revisables.
+
+Archivos esperados:
+- PLANEACION.txt
+
+Commit esperado:
+- Agrega planeacion del proyecto
+
+
+SECCION 1 - Gramatica, lexer y modelo AST
+----------------------------------------
+Alcance:
+- Escribir la gramatica EBNF formal de Mini-Triton.
+- Definir los tokens asumidos por el parser.
+- Implementar el lexer con linea, columna y desplazamiento.
+- Implementar nodos AST para programa, kernel, parametros, sentencias y
+  expresiones.
+- Agregar un ejemplo valido para ejecucion manual.
+
+Decisiones:
+- Un programa contiene exactamente un kernel.
+- El decorador aceptado es exactamente @triton.jit.
+- Las anotaciones de parametros se limitan a tl.constexpr.
+- Las expresiones usan precedencia por niveles: suma/resta, multiplicacion/
+  division y factores.
+- Las llamadas aceptan nombres simples o calificados por puntos.
+
+Archivos esperados:
+- docs/gramatica.ebnf
+- mini_triton/__init__.py
+- mini_triton/ast_nodes.py
+- mini_triton/errors.py
+- mini_triton/lexer.py
+- examples/vector_add.mt
+- .gitignore
+
+Verificacion:
+- Tokenizar el ejemplo valido y revisar tokens con posicion.
+
+Commit esperado:
+- Agrega lexer y modelo AST
+
+
+SECCION 2 - Parser descendente y CLI
+-----------------------------------
+Alcance:
+- Implementar Parser con advance, match y peek_type.
+- Derivar cada funcion del parser a partir de la EBNF.
+- Resolver asignacion frente a sentencia de expresion con lookahead.
+- Reportar errores sintacticos claros con posicion.
+- Crear un script ejecutable desde linea de comandos.
+
+Archivos esperados:
+- mini_triton/parser.py
+- mini_triton/cli.py
+- mini_triton_parser.py
+
+Verificacion:
+- Ejecutar el ejemplo valido y comprobar que imprime VALIDO y el AST.
+- Ejecutar un ejemplo invalido temporal y comprobar que imprime INVALIDO,
+  explicacion y posicion.
+
+Commit esperado:
+- Implementa parser Mini-Triton
+
+
+SECCION 3 - Casos de prueba automatizados
+----------------------------------------
+Alcance:
+- Crear por lo menos 16 programas: minimo 8 validos y 8 invalidos.
+- Incluir todos los escenarios proporcionados en la consigna.
+- Agregar escenarios extra para precedencia, asociatividad, llamadas
+  anidadas, anotaciones, multiples kernels y errores de cierre.
+- Automatizar la validacion con unittest.
+- Registrar resultado esperado y motivo de cada caso.
+
+Meta de calidad:
+- Crear 24 casos: 12 validos y 12 invalidos.
+
+Archivos esperados:
+- tests/cases/valid/*.mt
+- tests/cases/invalid/*.mt
+- tests/cases/manifest.json
+- tests/test_parser.py
+
+Verificacion:
+- python -m unittest discover -s tests -v
+
+Commit esperado:
+- Agrega casos de prueba
+
+
+SECCION 4 - README de uso
+-------------------------
+Alcance:
+- Explicar el objetivo y alcance del lenguaje.
+- Documentar como clonar el repositorio.
+- Documentar como ejecutar el parser y las pruebas.
+- Explicar la estructura del proyecto.
+- Incluir ejemplos de salida valida e invalida.
+- Registrar supuestos y limitaciones.
+
+Archivos esperados:
+- README.md
+
+Verificacion:
+- Seguir localmente los comandos documentados.
+
+Commit esperado:
+- Documenta uso del parser
+
+
+SECCION 5 - Informe final PDF
+----------------------------
+Alcance:
+- Crear un informe academico con la gramatica EBNF.
+- Explicar tokenizacion, decisiones, precedencia y asociatividad.
+- Documentar el diseno del AST.
+- Resumir implementacion, ejecucion y resultados esperados de pruebas.
+- Generar DOCX editable y PDF final.
+- Revisar visualmente cada pagina del PDF renderizado.
+
+Archivos esperados:
+- docs/generate_report.py
+- docs/Informe_Mini_Triton.docx
+- docs/Informe_Mini_Triton.pdf
+
+Verificacion:
+- Renderizar DOCX a PNG y PDF.
+- Revisar todas las paginas: sin recortes, solapamientos ni tablas rotas.
+
+Commit esperado:
+- Agrega informe final en PDF
+
+
+SECCION 6 - Verificacion integral
+--------------------------------
+Alcance:
+- Ejecutar la suite completa.
+- Probar el CLI con un caso valido y uno invalido.
+- Confirmar que el historial contiene varios commits por seccion.
+- Confirmar que PDF, codigo, README y pruebas estan versionados.
+
+Resultado esperado:
+- Entrega lista para subir o enviar.
+
