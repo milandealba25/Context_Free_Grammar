@@ -13,6 +13,7 @@ from .ast_nodes import (
 )
 from .errors import LexError, MiniTritonError, ParseError, SourcePosition
 from .lexer import Token, lex
+from .parser import Parser, parse_source
 
 __all__ = [
     "Assign",
@@ -26,9 +27,10 @@ __all__ = [
     "Number",
     "Param",
     "ParseError",
+    "Parser",
     "Program",
     "SourcePosition",
     "Token",
     "lex",
+    "parse_source",
 ]
-
