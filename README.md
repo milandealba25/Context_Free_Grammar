@@ -177,5 +177,5 @@ El AST se imprime como JSON legible para facilitar revision y pruebas.
 - Gramatica: `docs/gramatica.ebnf`
 - Casos de prueba: `tests/cases/`
 - README: este archivo
-- Informe PDF: `docs/Informe_Mini_Triton.pdf` cuando se genere la seccion final
-
+- Informe PDF: `docs/Informe_Mini_Triton.pdf`
+- Informe editable: `docs/Informe_Mini_Triton.docx`
